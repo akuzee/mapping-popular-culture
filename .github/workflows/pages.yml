@@ -31,11 +31,13 @@ jobs:
       - name: Check
         run: |
           for f in js/*.js; do node --check "$f"; done
-          node tools/test-model.mjs
-          node tools/test-tv.mjs
-          node tools/test-quiz.mjs
+          for t in tools/test-*.mjs; do node "$t" > /tmp/log 2>&1 || { echo "$t failed"; cat /tmp/log; exit 1; }; done
       - name: Stage the site
-        run: mkdir _site && cp -r index.html css js data _site/
+        run: |
+          mkdir _site && cp -r index.html css js data _site/
+          # A version on every address, so an old saved stylesheet never meets a new page.
+          sed -i -E "s#(href|src)=\"((css|js)/[^\"?]+)\"#\1=\"\2?v=${GITHUB_SHA::10}\"#" _site/index.html
+          test "$(grep -c "?v=${GITHUB_SHA::10}" _site/index.html)" -gt 10
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:

@@ -17,12 +17,15 @@
     if (mountedFor === HA.D) return;
     mountedFor = HA.D;
     root.replaceChildren(h('div', { class: 'prose' },
-      h('div', { class: 'view-head' }, h('div', {}, h('h1', {}, `How to read ${HA.D.label}`))),
+      h('div', { class: 'view-head' }, h('div', {}, h('h1', {}, `How to read ${HA.domains[HA.D.id].region === 'world' ? 'world' : 'US'} ${/^TV/.test(HA.D.label) ? HA.D.label : HA.D.label.toLowerCase()}`))),
       HA.D.about(),
       h('h2', {}, 'Quizzes'),
-      h('p', {}, `The Quiz button in the header opens ten questions on ${HA.D.label.toLowerCase()} in the side panel. Pick the years, the difficulty and a genre. “Familiar” draws from the best-known fifth of the ${HA.D.nouns.toLowerCase()} in range (the top 8% of ${HA.D.entityNouns.toLowerCase()}), “Deeper cuts” from the tier after that. Ones you miss come back in later rounds.`),
-      h('p', {}, 'Which items get asked, and what kinds of question, follow how often things come up in general-knowledge quizzes, measured on 544,110 Jeopardy! clues from 1984 to 2026: a #1 hit comes up about three times as often as another top-10 hit, and “who sang it” and “name the film” are the most common kinds. Years are scored by how close you get, since a rough sense of when is what helps.'),
-      h('p', { class: 'note' }, 'Clue source: ', HA.extLink('https://github.com/jwolle1/jeopardy_clue_dataset', 'jwolle1/jeopardy_clue_dataset'), ', from the fan-run J! Archive.')));
+      h('p', {}, `The Quiz button in the header opens ten questions on ${HA.D.label.toLowerCase()} in the side panel. Pick the years, the difficulty and a ${HA.D.famNoun || 'genre'}. “Familiar” draws from the best-known fifth of the ${HA.D.nouns.toLowerCase()} in range (the top 8% of ${HA.D.entityNouns.toLowerCase()}), “Deeper cuts” from the tier after that. Ones you miss come back in later rounds.`),
+      // These have no counts of how often a title comes up in quizzes.
+      ['worldtv', 'print', 'worldprint'].includes(HA.D.id)
+        ? h('p', {}, 'The biggest titles come up most. Years are scored by how close you get, since a rough sense of when is what helps.')
+        : [h('p', {}, 'Which items get asked, and what kinds of question, follow how often things come up in general-knowledge quizzes, measured on 544,110 Jeopardy! clues from 1984 to 2026. Number ones and the best-known names come up most, so they do here too. Years are scored by how close you get, since a rough sense of when is what helps.'),
+          h('p', { class: 'note' }, 'Clue source: ', HA.extLink('https://github.com/jwolle1/jeopardy_clue_dataset', 'jwolle1/jeopardy_clue_dataset'), ', from the fan-run J! Archive.')]));
   }
 
   HA.views.about = { mount, render };

@@ -34,7 +34,7 @@
     const n = rows.length, F = D.fams.length + 1, UNK = D.fams.length;
     const x = (i) => pad.l + (i / (n - 1)) * (W - pad.l - pad.r);
     const y = (v) => pad.t + (1 - v) * (H - pad.t - pad.b);
-    const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${D.label}: share by genre over time` });
+    const svg = s('svg', { viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': `${D.label}: share by ${D.famNoun || 'genre'} over time` });
     const cum = rows.map((d) => { let c = 0; return d.v.map((v) => { const lo = c; c += v; return [lo, c]; }); });
     const colour = (f) => (f === UNK ? pal.unknown : pal.fams[f]);
     const bands = s('g', {});
@@ -49,19 +49,28 @@
       }));
     }
     svg.append(bands);
-    // Direct labels at each band's thickest point, when it has room.
-    const edge = Math.max(1, Math.round(n * 0.02));
+    // Direct labels where a band has the most room for the whole word: the
+    // clear height across the label's width, not just at one thick point, so a
+    // label never runs into a neighbouring band or a gap in the record.
+    const dx = (W - pad.l - pad.r) / (n - 1), skip = Math.max(1, Math.round(4 / dx));
     for (let f = 0; f < UNK; f++) {
-      let best = -1, th = 0;
-      cum.forEach((c, i) => { const t = (c[f][1] - c[f][0]) * (H - pad.t - pad.b); if (t > th && i >= edge && i < n - edge) { th = t; best = i; } });
-      if (th < 17) continue;
-      const c = cum[best][f];
-      svg.append(s('text', { x: x(best), y: y((c[0] + c[1]) / 2) + 4, 'text-anchor': 'middle', style: `fill:${HA.inkOn(pal.fams[f])};font-size:12px;font-weight:700;pointer-events:none`, opacity: HA.lit(f) ? 1 : 0.3 }, D.fams[f].label));
+      const half = Math.ceil((D.fams[f].label.length * 7 + 8) / 2 / dx);
+      let best = -1, room = 0, mid = 0;
+      for (let i = half; i < n - half; i += skip) {
+        let lo = 0, hi = 1;
+        const look = (j) => { lo = Math.max(lo, cum[j][f][0]); hi = Math.min(hi, cum[j][f][1]); };
+        for (let j = i - half; j < i + half; j += skip) look(j);
+        look(i + half);
+        if (hi - lo > room) { room = hi - lo; best = i; mid = (lo + hi) / 2; }
+      }
+      if (best < 0 || room * (H - pad.t - pad.b) < 17) continue;
+      svg.append(s('text', { x: x(best), y: y(mid) + 4, 'text-anchor': 'middle', style: `fill:${HA.inkOn(pal.fams[f])};font-size:12px;font-weight:700;pointer-events:none`, opacity: HA.lit(f) ? 1 : 0.3 }, D.fams[f].label));
     }
     const ax = s('g', { class: 'axis grid' });
     for (const v of [0, 0.5, 1]) ax.append(s('text', { x: pad.l - 6, y: y(v) + 4, 'text-anchor': 'end' }, `${v * 100}%`));
+    const step = HA.yearStep(rows[n - 1].p - rows[0].p);
     rows.forEach((r, i) => {
-      if (!r.start || r.p % 10 !== 0) return;
+      if (!r.start || r.p % step !== 0) return;
       ax.append(s('line', { x1: x(i), x2: x(i), y1: pad.t, y2: H - pad.b, style: 'stroke:var(--surface);stroke-opacity:.55' }));
       ax.append(s('text', { x: x(i), y: H - 6, 'text-anchor': 'middle' }, String(r.p)));
     });
@@ -96,7 +105,8 @@
     svg.addEventListener('pointerleave', () => { cross.setAttribute('visibility', 'hidden'); HA.untip(); });
     // A tap picks the period; a tap on a band also spotlights that genre.
     svg.addEventListener('click', (e) => {
-      period = rows[idxAt(e)].p;
+      const at = rows[idxAt(e)].p; // a year with no list picks the nearest that has one
+      period = D.periods.reduce((a, b) => (Math.abs(b - at) < Math.abs(a - at) ? b : a));
       HA.setPref('riverPeriod', period);
       const key = e.target.dataset?.key;
       if (key != null && HA.state.spot == null) HA.setSpot(key === 'unknown' ? key : +key);
@@ -122,7 +132,7 @@
     };
     panel.replaceChildren(
       h('div', { class: 'view-head' },
-        h('div', {}, h('h2', {}, `${D.periodLabel(period)}: the biggest in each genre`), h('div', { class: 'note' }, D.river.panelNote(period))),
+        h('div', {}, h('h2', {}, `${D.periodLabel(period)}: the biggest in each ${D.famNoun || 'genre'}`), h('div', { class: 'note' }, D.river.panelNote(period))),
         h('div', { class: 'controls' }, step(-1), step(1))),
       h('div', { class: 'fam-cards' }, famsShown.map((f) => {
         const entries = list.filter((e) => e.it.fam === f).slice(0, per);

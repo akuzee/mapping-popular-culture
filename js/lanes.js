@@ -26,7 +26,8 @@
     const x = (t) => nameW + ((t - t0) / (t1 - t0)) * (W - nameW - 10);
     const svg = s('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': L.title });
     const ax = s('g', { class: 'axis grid' });
-    for (let y = Math.ceil(t0 / 10) * 10; y <= t1; y += 10) ax.append(s('line', { x1: x(y), x2: x(y), y1: top - 4, y2: H }), s('text', { x: x(y), y: 12, 'text-anchor': 'middle' }, String(y)));
+    const step = HA.yearStep(t1 - t0);
+    for (let y = Math.ceil(t0 / step) * step; y <= t1 - (step === 1 ? 0.5 : 0); y += step) ax.append(s('line', { x1: x(y), x2: x(y), y1: top - 4, y2: H }), s('text', { x: x(y), y: 12, 'text-anchor': 'middle' }, String(y)));
     svg.append(ax);
     ids.forEach((i, k) => {
       const e = D.entities[i], cy = top + k * laneH + laneH / 2;

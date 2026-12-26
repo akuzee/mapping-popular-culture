@@ -313,10 +313,11 @@ svg .baseline { stroke: var(--line-2); }
   .mast { position: static; }
   .wm-sub { display: none; }
   .search { flex-basis: 100%; margin-left: 0; }
-  /* The Quiz button joins the medium switcher's row rather than taking one of its own. */
-  .tabs { order: 2; }
-  .search { order: 3; }
-  .quiz-open { order: 1; }
+  /* The Quiz button joins the US/World row rather than taking one of its own. */
+  .regions, .quiz-open { order: 1; }
+  .domains:not(.regions) { order: 2; }
+  .tabs { order: 3; }
+  .search { order: 4; }
   .drawer { top: auto; left: 0; width: 100%; max-height: 82vh; border-left: 0; border-top: 1px solid var(--line); border-radius: 16px 16px 0 0; }
 }
 @media (prefers-reduced-motion: no-preference) {

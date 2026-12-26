@@ -4,6 +4,9 @@
 // fetched from data/ in dev.
 (function () {
   const HA = globalThis.HA;
+  // The deploy adds "?v=<commit>" to every css and js address (pages.yml), and the
+  // data takes the same one, so a browser never mixes files from two versions.
+  const VERSION = new URL(document.currentScript.src || location.href).search.match(/^\?v=\w+$/)?.[0] || '';
   // A domain is one medium in one region. The US ones have plain ids ("music"),
   // the worldwide ones are prefixed ("worldmusic"); both carry medium and region.
   const MEDIA = ['music', 'movies', 'tv', 'books', 'print'];
@@ -19,7 +22,7 @@
   async function rawData(reg) {
     const inline = document.getElementById(reg.dataId);
     if (inline) return JSON.parse(inline.textContent);
-    const res = await fetch(reg.dataUrl);
+    const res = await fetch(reg.dataUrl + VERSION);
     if (!res.ok) throw new Error(`${reg.dataUrl}: ${res.status}`);
     return res.json();
   }
@@ -28,15 +31,15 @@
     return built.get(id);
   }
   async function findAvailable() {
-    const out = [];
-    for (const id of ORDER) {
+    const inlined = document.querySelector('script[type="application/json"]'); // the one-file build
+    const has = async (id) => {
       const reg = HA.domains[id];
-      if (!reg) continue;
-      if (document.getElementById(reg.dataId)) { out.push(id); continue; }
-      if (document.querySelector('script[type="application/json"]')) continue; // shipped build without it
-      try { if ((await fetch(reg.dataUrl, { method: 'HEAD' })).ok) out.push(id); } catch { /* not built yet */ }
-    }
-    return out;
+      if (!reg) return false;
+      if (inlined) return !!document.getElementById(reg.dataId);
+      try { return (await fetch(reg.dataUrl + VERSION, { method: 'HEAD' })).ok; } catch { return false; } // not built yet
+    };
+    const found = await Promise.all(ORDER.map(has));
+    return ORDER.filter((id, i) => found[i]);
   }
 
   function parseHash() {

@@ -2,12 +2,27 @@
 
 Live: https://akuzee.github.io/mapping-popular-culture/ (GitHub Pages; `.github/workflows/pages.yml` runs the checks and deploys on every push to `main`).
 
-The hits of every year since the late 1950s, laid out so you can build a mental map of pop
-culture: which songs and TV shows were big, when, in what genre, and how careers moved.
+The biggest songs, films, shows, books and papers of every year, laid out so you can build a
+mental map of pop culture: what was big, when, in what genre, and how careers moved. A
+switch at the top goes between the US and the world.
+
+**US**
 
 - **Music**: every Billboard Hot 100 since August 1958, plus Billboard's official year-end lists.
 - **Movies**: every year's biggest films at the US box office since 1958, with weekend charts from 1982.
 - **TV**: Nielsen's top-rated prime-time series for every season since 1950–51, plus Netflix's US Top 10 since 2021.
+- **Books**: Publishers Weekly's bestselling novels since 1900 and nonfiction since 1912, with the New York Times weekly list from 1931.
+- **Print**: the best-selling magazines since 1947, by copies per issue. Years with no open source are left blank.
+
+**World**
+
+No one publishes one worldwide chart for most of these, so each says on its About page what it is built from.
+
+- **Music**: national charts added up to 2020, then Billboard's Global 200.
+- **Movies**: the top 100 films of each year since 1988 by worldwide gross, from each film's Wikipedia article.
+- **TV**: Netflix's weekly global top tens since July 2021, by hours viewed.
+- **Books**: novels that charted in five countries, 2013–2022, and the best-selling books ever.
+- **Print**: six lists of the best-selling daily newspapers, 2003 to 2025.
 
 Views:
 
@@ -48,7 +63,29 @@ node tools/fetch-tvmaze.mjs   # premiere/end dates, IMDb ids
 node tools/build-tv.mjs       # tools/tv/seasons/*.tsv → data/tv.json
 node tools/test-tv.mjs        # TV checks: every season present, known #1s
 node tools/test-model.mjs     # sanity checks, incl. year-end #1 agreement
-node tools/test-quiz.mjs      # generates ~4,000 quiz questions and checks each
+
+# books, US and world
+node tools/fetch-books.mjs        # annual and weekly lists
+node tools/build-books.mjs && node tools/build-worldbooks.mjs   # first pass, writes the lists to look up
+node tools/fetch-bookgenres.mjs   # Wikidata and Open Library
+node tools/fetch-bookclues.mjs    # quiz weights; then build both again
+
+# print, US and world (scans read by hand are in tools/print and tools/worldprint)
+node tools/fetch-print.mjs
+node tools/build-print.mjs && node tools/build-worldprint.mjs
+
+# world music
+node tools/fetch-worldmusic.mjs
+node tools/build-worldmusic.mjs   # needs data/music.json
+node tools/fetch-worldmusic.mjs wikidata   # artist countries and genres; then build again
+
+# world movies and TV
+node tools/fetch-worldmovies.mjs  # about an hour; needs two IMDb files, see its header
+node tools/build-worldmovies.mjs  # needs data/movies.json
+node tools/fetch-worldtv.mjs      # about 20 minutes
+node tools/build-worldtv.mjs
+
+for t in tools/test-*.mjs; do node $t; done   # every check, as the deploy runs them
 node tools/serve.mjs          # → http://localhost:8018
 node tools/build-artifact.mjs # → dist/hit-atlas.html, one self-contained file
 ```
@@ -68,6 +105,8 @@ No dependencies. To pick up new weekly charts: `node tools/fetch.mjs --force`, t
 | `js/music.js` | Music domain adapter (the reference implementation of the contract) |
 | `js/movies.js` | Movies domain adapter: films by release year; lanes are directors and stars |
 | `js/tv.js` | TV domain adapter: shows recur across seasons; lanes are the shows |
+| `js/books.js` `print.js` | Books and magazines |
+| `js/world*.js` | The world side of each medium. A domain with no data file hides itself |
 | `tools/lib/wiki.mjs` `imdb.mjs` | Wikipedia table parser (cached); IMDb bulk-file slices |
 | `tools/tv/seasons/` | One Nielsen table per season, transcribed from Wikipedia (checked in) |
 | `tools/tv/families.json`, `overrides.json` | Show genre families; show-name aliases |

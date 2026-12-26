@@ -22,7 +22,9 @@ for (const id of only ? [only] : ids) {
   // The settings a person can pick: every single decade, some wider ranges, each genre.
   const decades = [...new Set(D.periods.map((p) => Math.floor(p / 10) * 10))];
   const scopes = [{}, ...decades.map((d) => ({ years: [d, d + 9] })), { years: [1960, 1989] }, { years: [1990, 2029] },
-    ...D.fams.map((f, i) => ({ fam: i })), { years: [1980, 1989], fam: 0 }];
+    ...D.fams.map((f, i) => ({ fam: i })), { years: [1980, 1989], fam: 0 }]
+    // The picker only offers years the domain has.
+    .filter((s) => !s.years || D.periods.some((p) => p >= s.years[0] && p <= s.years[1]));
   const seen = new Map();
   let n = 0;
   for (const sc of scopes) for (const level of ['familiar', 'deeper']) {

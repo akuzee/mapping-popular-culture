@@ -10,8 +10,9 @@ const port = +process.env.PORT || 8018;
 createServer(async (req, res) => {
   const path = normalize(decodeURIComponent(new URL(req.url, 'http://x').pathname)).replace(/^(\.\.[/\\])+/, '');
   try {
-    const body = await readFile(join(ROOT, path.endsWith('/') ? path + 'index.html' : path));
-    res.writeHead(200, { 'content-type': TYPES[extname(path)] || 'application/octet-stream' });
+    const file = path.endsWith('/') ? path + 'index.html' : path;
+    const body = await readFile(join(ROOT, file));
+    res.writeHead(200, { 'content-type': TYPES[extname(file)] || 'application/octet-stream' });
     res.end(body);
   } catch {
     res.writeHead(404).end('not found');

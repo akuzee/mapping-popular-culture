@@ -10,6 +10,8 @@
     if (HA.D.decadeLabel) return HA.D.decadeLabel(d);
     const ps = HA.D.periods.filter((p) => Math.floor(p / 10) * 10 === d);
     if (ps.length < 5) return `${HA.D.periodLabel(ps[0])}${ps.length > 1 ? '–' + String(ps[ps.length - 1]).slice(-2) : ''}`;
+    // A record longer than a century has two ’10s and two ’20s.
+    if (HA.D.periods[HA.D.periods.length - 1] - HA.D.periods[0] > 100) return `${d}s`;
     return d === 2000 ? '2000s' : `’${String(d).slice(2)}s`;
   };
 
@@ -19,8 +21,8 @@
     decadeSeg = h('div', { class: 'seg', role: 'group', 'aria-label': 'Decade' });
     nSeg = h('div', { class: 'seg', role: 'group', 'aria-label': 'Items per period' });
     orderSeg = h('div', { class: 'seg', role: 'group', 'aria-label': 'Mosaic order' },
-      [['genre', 'Grouped by genre'], ['rank', 'In rank order']].map(([k, l]) => h('button', { 'data-k': k, onclick: () => { order = k; HA.store.set('mosaicOrder', k); render(); } }, l)));
-    canvas = h('canvas', { 'aria-label': 'Mosaic of every period’s top items, coloured by genre' });
+      [['genre', 'Grouped by colour'], ['rank', 'In rank order']].map(([k, l]) => h('button', { 'data-k': k, onclick: () => { order = k; HA.store.set('mosaicOrder', k); render(); } }, l)));
+    canvas = h('canvas', { 'aria-label': 'Mosaic of every period’s top items, coloured by group' });
     axis = h('div', { class: 'mosaic-axis' });
     grid = h('div', { class: 'decade-grid' });
     cap = h('span', { class: 'label-sm' });
@@ -42,7 +44,7 @@
   function setup() {
     const D = HA.D;
     mountedFor = D;
-    decade = HA.pref('decade', D.id === 'music' ? 1980 : 1990);
+    decade = HA.pref('decade', /music$/.test(D.id) ? 1980 : 1990);
     if (!decades().includes(decade)) decade = decades()[0];
     topN = HA.pref('topN', D.wall.defaultN);
     if (!D.wall.topNs.includes(topN)) topN = D.wall.defaultN;
@@ -119,9 +121,14 @@
       ctx.strokeStyle = pal.ink; ctx.lineWidth = 1.5;
       ctx.strokeRect(c * cw - 0.5, hover.row * CELL_H - 0.5, cw + 1, CELL_H + 1);
     }
-    // Decade ticks only; the caption already says where the data starts.
-    axis.replaceChildren(...decades().filter((d) => D.periods.includes(d)).map((d) => {
+    // Round years only; the caption already says where the data starts.
+    const step = HA.yearStep(D.periods[D.periods.length - 1] - D.periods[0]);
+    const px = (canvas.clientWidth || 1200) / D.periods.length;
+    let lastAt = -99; // labels closer than this would touch, as on phones or across missing years
+    axis.replaceChildren(...D.periods.filter((p) => p % step === 0).map((d) => {
       const c = D.periods.indexOf(d);
+      if ((c - lastAt) * px < 34) return '';
+      lastAt = c;
       return h('span', { style: { left: ((c + 0.5) / D.periods.length) * 100 + '%' } }, String(d));
     }));
   }

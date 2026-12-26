@@ -38,6 +38,8 @@
     return el;
   };
   HA.esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  // Years between axis labels: decades on a long record, single years on a short one.
+  HA.yearStep = (span) => (span <= 15 ? 1 : span <= 30 ? 5 : 10);
   HA.plural = (n, w, ws) => `${n.toLocaleString()} ${n === 1 ? w : ws || w + 's'}`;
 
   // ── state & events ─────────────────────────────────────────────────────────
@@ -219,7 +221,7 @@
     };
     HA.D.fams.forEach((f) => add(f.i, f.label, f.blurb));
     if (HA.D.hasUnknown) add('unknown', 'No data', 'No genre data');
-    el.append(HA.h('span', { class: 'hint' }, 'Tap a genre to spotlight it'));
+    el.append(HA.h('span', { class: 'hint' }, `Tap a ${HA.D.famNoun || 'genre'} to spotlight it`));
     const sync = () => chips.forEach(([k, b]) => {
       b.setAttribute('aria-pressed', String(HA.state.spot === k));
       b.classList.toggle('dim', HA.state.spot != null && HA.state.spot !== k);

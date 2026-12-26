@@ -1,0 +1,131 @@
+{
+ "_": "tvmaze: the right TVmaze id where the automatic match is wrong or missed (0 = no match exists). families: genre classified by Claude where TVmaze and Wikidata have none, or where the title was mismatched. languages and countries: only for those same titles. Keyed by Netflix's title.",
+ "tvmaze": {
+  "Money Heist": 27436,
+  "The Nurse": 0,
+  "Monsters": 0,
+  "Raw": 0,
+  "Vatican Girl: The Disappearance of Emanuela Orlandi": 64655,
+  "Senna": 50165,
+  "Lock Upp": 92840,
+  "Special Ops: Lioness": 50415,
+  "House, M.D.": 118,
+  "Queen Cleopatra": 66636,
+  "SPY x FAMILY": 59698,
+  "Women at War": 55723,
+  "Newly Rich, Newly Poor": 57546,
+  "Losing Judgment": 84403,
+  "Maya and the Three": 39626,
+  "Glow Up": 40390,
+  "The Empress": 0,
+  "The Perfect Mother": 57289,
+  "Lies and Deceit": 47723,
+  "The Golden Hour": 67395,
+  "From": 0
+ },
+ "families": {
+  "Monsters": "crime",
+  "The Empress": "drama",
+  "The Nurse": "crime",
+  "Raw": "other",
+  "Royal Rumble": "other",
+  "Rosario Tijeras (Mexico)": "crime",
+  "Newly Rich, Newly Poor": "comedy",
+  "Strong Girl Nam-soon": "scifi",
+  "Demon Slayer: Kimetsu no Yaiba": "animation",
+  "Café con aroma de mujer": "romance",
+  "Carinha de Anjo": "animation",
+  "Ms. Rachel": "animation",
+  "CoComelon Lane: Let's Sing": "animation",
+  "Little Angel": "animation",
+  "Pokémon Journeys: The Series": "animation",
+  "Hunter X Hunter (2011)": "animation",
+  "Hell's Paradise: Jigokuraku": "animation",
+  "Mashle: Magic and Muscles": "animation",
+  "Gundam: Requiem for Vengeance": "animation",
+  "Shameless (U.S.)": "drama",
+  "Half Bad: The Bastard Son & The Devil Himself": "scifi",
+  "The Museum of Innocence": "romance",
+  "The Railway Men - The Untold Story Of Bhopal 1984": "drama",
+  "Kohrra": "crime",
+  "Luis Miguel - The Series": "drama",
+  "The Great British Baking Show": "reality",
+  "Talamasca: The Secret Order": "scifi",
+  "Don't Pick Up the Phone": "docs",
+  "Till Murder Do Us Part: Soering vs. Haysom": "docs",
+  "Jake Paul vs. Mike Tyson": "other",
+  "Canelo Álvarez vs. Terence Crawford": "other",
+  "Jake Paul vs. Anthony Joshua": "other",
+  "Katie Taylor vs. Amanda Serrano 3": "other",
+  "Christmas Gameday: Ravens vs. Texans": "other",
+  "Christmas Gameday: Chiefs vs. Steelers": "other",
+  "The Roast of Tom Brady": "other",
+  "The Roast of Kevin Hart": "other",
+  "Skyscraper Live": "other",
+  "BTS THE COMEBACK LIVE | ARIRANG": "other",
+  "Dave Chappelle: The Unstoppable...": "other",
+  "Dave Chappelle: The Dreamer": "other",
+  "Dave Chappelle: The Closer": "other",
+  "Chris Rock: Selective Outrage": "other",
+  "Jamie Foxx: What Had Happened Was...": "other",
+  "Ricky Gervais: Armageddon": "other",
+  "Ricky Gervais: Mortality": "other",
+  "Matt Rife: Natural Selection": "other",
+  "Matt Rife: Lucid - A Crowd Work Special": "other",
+  "Matt Rife: Unwrapped - A Christmas Crowd Work Special": "other",
+  "Kevin Hart: Acting My Age": "other",
+  "Your Friend, Nate Bargatze": "other",
+  "Nate Bargatze: Good For Nathan": "other",
+  "Katt Williams: Woke Foke": "other",
+  "Katt Williams: The Last Report": "other",
+  "Joe Rogan: Burn the Boats": "other",
+  "Trevor Noah: Where Was I": "other",
+  "Gabriel Iglesias: Legend of Fluffy": "other",
+  "Tom Segura: Sledgehammer": "other",
+  "Kevin Hart: The Kennedy Center Mark Twain Prize for American Humor": "other",
+  "The 31st Annual Screen Actors Guild Awards": "other",
+  "From": "scifi"
+ },
+ "languages": {
+  "The Empress": "German",
+  "The Nurse": "Danish",
+  "Rosario Tijeras (Mexico)": "Spanish",
+  "Strong Girl Nam-soon": "Korean",
+  "Demon Slayer: Kimetsu no Yaiba": "Japanese",
+  "Hunter X Hunter (2011)": "Japanese",
+  "Hell's Paradise: Jigokuraku": "Japanese",
+  "Mashle: Magic and Muscles": "Japanese",
+  "The Museum of Innocence": "Turkish",
+  "The Railway Men - The Untold Story Of Bhopal 1984": "Hindi",
+  "BTS THE COMEBACK LIVE | ARIRANG": "Korean",
+  "Vatican Girl: The Disappearance of Emanuela Orlandi": "Italian",
+  "Senna": "Portuguese",
+  "Lock Upp": "Hindi"
+ },
+ "countries": {
+  "Monsters": [
+   "United States"
+  ],
+  "Raw": [
+   "United States"
+  ],
+  "Royal Rumble": [
+   "United States"
+  ],
+  "The Empress": [
+   "Germany"
+  ],
+  "The Nurse": [
+   "Denmark"
+  ],
+  "Rosario Tijeras (Mexico)": [
+   "Mexico"
+  ],
+  "Senna": [
+   "Brazil"
+  ],
+  "From": [
+   "United States"
+  ]
+ }
+}

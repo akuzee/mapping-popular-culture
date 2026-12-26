@@ -1,0 +1,34 @@
+{
+  "skip": {
+    "Avengers Endgame: Encore": "re-release of a 2019 film",
+    "Kill Bill: The Whole Bloody Affair": "its figure is the two 2003-04 films added up",
+    "Mulan (2009 film)": "the article shows the 1998 Disney film's $304 million"
+  },
+  "people": {
+    "Tom Holland (filmmaker)": "Tom Holland (director)",
+    "Mark Williams (filmmaker)": "Mark Williams (director)",
+    "Tony Leung Chiu-Wai": "Tony Leung Chiu-wai",
+    "Tony Leung Chiu-wai": "Tony Leung Chiu-wai",
+    "Tony Leung Ka-fai": "Tony Leung Ka-fai",
+    "Jada Pinkett Smith": "Jada Pinkett Smith",
+    "Jada Pinkett": "Jada Pinkett Smith"
+  },
+  "languages": {
+    "The International (2009 film)": [
+      "English",
+      "Italian"
+    ],
+    "To Rome with Love (film)": [
+      "English",
+      "Italian"
+    ],
+    "The Shape of Water": [
+      "English",
+      "American Sign Language"
+    ],
+    "A Quiet Place Part II": [
+      "English",
+      "American Sign Language"
+    ]
+  }
+}

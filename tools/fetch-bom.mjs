@@ -9,7 +9,7 @@ import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 const OUT = new URL('./cache/bom/', import.meta.url).pathname;
 mkdirSync(OUT + 'years', { recursive: true });
 mkdirSync(OUT + 'weekends', { recursive: true });
-const UA = 'Mozilla/5.0 (X11; Linux x86_64) HitAtlas/0.3 (personal data-viz project)';
+const UA = 'Mozilla/5.0 (compatible; chart-data-fetch)';
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const THIS_YEAR = new Date().getFullYear();
 const refreshCurrent = process.argv.includes('--refresh-current');

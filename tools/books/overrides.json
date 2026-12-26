@@ -1,0 +1,180 @@
+{
+ "_titles": "Wikipedia spellings corrected against Cader Books' transcription of the same list (key: year|rank)",
+ "titles": {
+  "1901|8": [
+   "Richard Yea-and-Nay",
+   "Maurice Hewlett"
+  ],
+  "1919|1": [
+   "The Four Horsemen of the Apocalypse",
+   "Vicente Blasco Ibáñez"
+  ],
+  "1933|6": [
+   "Forgive Us Our Trespasses",
+   "Lloyd C. Douglas"
+  ],
+  "1953|3": [
+   "Désirée",
+   "Annemarie Selinko"
+  ],
+  "1961|7": [
+   "Winnie Ille Pu",
+   "A. A. Milne"
+  ],
+  "1963|3": [
+   "Raise High the Roof Beam, Carpenters, and Seymour: An Introduction",
+   "J. D. Salinger"
+  ],
+  "1975|4": [
+   "Looking for Mister Goodbar",
+   "Judith Rossner"
+  ],
+  "1978|4": [
+   "Bloodline",
+   "Sidney Sheldon"
+  ],
+  "1982|1": [
+   "E.T. the Extra-Terrestrial Storybook",
+   "William Kotzwinkle"
+  ],
+  "1983|1": [
+   "Return of the Jedi Storybook",
+   "Joan D. Vinge"
+  ],
+  "1984|6": [
+   "...And Ladies of the Club",
+   "Helen Hooven Santmyer"
+  ]
+ },
+ "_allAges": "From 2012 Publishers Weekly's list covers all books in print together; these are its nonfiction and poetry, left out of the fiction ranking",
+ "allAgesNonfiction": [
+  "Killing Patton",
+  "You Are a Badass",
+  "Milk and Honey",
+  "A Promised Land",
+  "Too Much and Never Enough",
+  "Untamed",
+  "White Fragility",
+  "The Boy, the Mole, the Fox and the Horse",
+  "American Marxism",
+  "Atomic Habits",
+  "The Four Agreements",
+  "Spare",
+  "The Woman in Me",
+  "The Let Them Theory"
+ ],
+ "authors": {
+  "Phillip C. McGraw": "Phil McGraw",
+  "Alice Caldwell Hegan": "Alice Hegan Rice",
+  "Alice Caldwell Hegan ( Alice Hegan Rice)": "Alice Hegan Rice",
+  "Mrs. Humphry Ward": "Mary Augusta Ward",
+  "Robert S. Hichens": "Robert Hichens",
+  "Samuel Shellaburger": "Samuel Shellabarger",
+  "Samuel Shellanbarger": "Samuel Shellabarger",
+  "Phyllis Boltome": "Phyllis Bottome",
+  "Elizabeth Chevalier": "Elizabeth Pickett",
+  "Max Schulman": "Max Shulman",
+  "A.A. Milnei": "A. A. Milne",
+  "Charles Langbridge Morgan": "Charles Morgan",
+  "Mary Ayer Barnes": "Margaret Ayer Barnes",
+  "W. Someset Maugham": "W. Somerset Maugham",
+  "Somerset Maugham": "W. Somerset Maugham",
+  "Marjorie K. Rawlings": "Marjorie Kinnan Rawlings",
+  "John Phillips Marquand": "John P. Marquand",
+  "Francis Van Wyck Mason": "F. Van Wyck Mason",
+  "Leon M. Uris": "Leon Uris",
+  "Ernest Kellogg Gann": "Ernest K. Gann",
+  "James G. Cozzens": "James Gould Cozzens",
+  "Eugene L. Burdick": "Eugene Burdick",
+  "Morris L. West": "Morris West",
+  "Thomas Tryon": "Tom Tryon",
+  "Alexander Solzhenitsyn": "Aleksandr Solzhenitsyn",
+  "Dean R. Koontz": "Dean Koontz",
+  "Edgar A. Guest": "Edgar Guest",
+  "A. C. Kinsey": "Alfred C. Kinsey",
+  "Frank Gilbreth Jr.": "Frank B. Gilbreth Jr.",
+  "Robert Atkins": "Robert C. Atkins",
+  "Carlos A. Castaneda": "Carlos Castaneda",
+  "Robert J. Ringer": "Robert Ringer",
+  "Jimmy Stewart.": "Jimmy Stewart",
+  "Clemance Dane": "Clemence Dane",
+  "Paul Wellman": "Paul I. Wellman",
+  "Nora Lofts": "Norah Lofts",
+  "Giovannino Guareschi": "Giovanni Guareschi",
+  "Antoine de St. Exupéry": "Antoine de Saint-Exupéry",
+  "Major Alexander P. de Seversky": "Alexander P. de Seversky",
+  "Conn": "Conn Iggulden",
+  "The Dalai Lama": "Dalai Lama",
+  "the Daily Show writers": "Daily Show writers",
+  "Joan D. Vinge": "Joan D. Vinge",
+  "Charles Nordloff": "Charles Nordhoff",
+  "Jerome Weldman": "Jerome Weidman",
+  "Eudura Welty": "Eudora Welty",
+  "Helen McInnes": "Helen MacInnes",
+  "Robert Allen": "Robert G. Allen",
+  "Robert Schuller": "Robert H. Schuller"
+ },
+ "nonfictionTitles": {
+  "1942|8": [
+   "Flight to Arras",
+   "Antoine de Saint-Exupéry"
+  ],
+  "1939|6": [
+   "Wind, Sand and Stars",
+   "Antoine de Saint-Exupéry"
+  ],
+  "1963|5": [
+   "O Ye Jigs & Juleps!"
+  ],
+  "1965|10": [
+   "The Making of the President, 1964"
+  ],
+  "1971|1": [
+   "The Sensuous Man"
+  ],
+  "1982|2": [
+   "Living, Loving and Learning",
+   "Leo Buscaglia"
+  ],
+  "1989|9": [
+   "The Frugal Gourmet Cooks Three Ancient Cuisines: China, Greece, and Rome",
+   "Jeff Smith"
+  ],
+  "1994|3": [
+   "Crossing the Threshold of Hope",
+   "Pope John Paul II"
+  ],
+  "1997|8": [
+   "Conversations with God, Book I",
+   "Neale Donald Walsch"
+  ],
+  "1993|8": [
+   "Men Are from Mars, Women Are from Venus",
+   "John Gray"
+  ],
+  "1996|2": [
+   "Men Are from Mars, Women Are from Venus",
+   "John Gray"
+  ]
+ },
+ "sameBook": {
+  "raisehightheroofbeamcarpenters": "Raise High the Roof Beam, Carpenters, and Seymour: An Introduction",
+  "captainfromcastille": "Captain from Castile",
+  "returnofthejedi": "Return of the Jedi Storybook",
+  "starwarsreturnofthejedi": "Return of the Jedi Storybook",
+  "starwarsepisodeithephantommenace": "Star Wars: Episode I, The Phantom Menace",
+  "starwarsepisode1thephantommenace": "Star Wars: Episode I, The Phantom Menace",
+  "gentlemensagreement": "Gentleman's Agreement",
+  "hoiybiblerevisedstandardversion": "The Holy Bible: Revised Standard Version",
+  "grasslsalwaysgreenerovertheseptictank": "The Grass Is Always Greener over the Septic Tank",
+  "lnsearchofhistoryapersonaladventure": "In Search of History: A Personal Adventure",
+  "betterhomesandgardensnewcookbook": "Better Homes and Gardens New Cook Book",
+  "finchesfortune": "Finch's Fortune",
+  "eyeglassingaza": "Eyeless in Gaza",
+  "armegeddon": "Armageddon",
+  "ladychatterlyslover": "Lady Chatterley's Lover",
+  "honorableschoolboy": "The Honourable Schoolboy",
+  "slapstick": "Slapstick or Lonesome No More!",
+  "lookingformrgoodbar": "Looking for Mister Goodbar"
+ }
+}

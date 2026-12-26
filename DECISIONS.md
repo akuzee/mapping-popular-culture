@@ -188,3 +188,42 @@ something else (Chicago the city) counts only in a matching category. Findings:
 
 `tools/test-quiz.mjs` generates ~4,000 questions through the app's own code and checks
 each (four distinct choices, one right, reachable years, every kind generated).
+
+## 10. US and world (December 2026)
+
+A domain is now one medium in one region. The US ones keep their plain ids (`music`) and
+the worldwide ones are prefixed (`worldmusic`). Changing region keeps the medium.
+
+There is no worldwide chart for most of this, so each world domain is built from the
+nearest honest thing, and its About page says what that is and what it misses.
+
+- **World music is a joined record.** To 2020 it adds up national charts, each weighted by
+  the square root of its market so big countries count for more without drowning the rest.
+  From 2021 it is Billboard's Global 200. The Wall says which one each year uses.
+- **Books keep their measures apart.** The annual lists, the weekly list and the world's
+  all-time list count different things and are never added together. From 2012 Publishers
+  Weekly counts every printed book, so that jump is a change in counting, not in taste.
+- **World books is five countries**, France, Germany, Italy, Spain and the US, with equal
+  weight, 2013–2022. That is all the open data there is.
+- **Print means magazines in the US and daily newspapers for the world**, the only long or
+  worldwide circulation lists found openly. National magazine lists cover about a dozen
+  countries in different years, too uneven to rank together.
+- **Print gaps stay blank.** No open list was found for 1973–78, 2014–15, 2017–22 or 2024.
+  The river is drawn in steps so nothing suggests a value between lists. Where known big
+  titles are missing (1961–72, 1995–97) the list is cut short and marked partial.
+- **World print is coloured by country**, since the lists record that and not a genre
+  (`famNoun` in the domain). Its river uses the top 13 of each list so depths match.
+- **Licence to know about.** The 1947–72 magazine figures come from Circulating American
+  Magazines, CC BY-NC 4.0: credit is given, and commercial use is not allowed.
+- **Versioned addresses.** The deploy adds the commit to every css, js and data address,
+  so a browser never mixes a saved old file with a new page.
+- **World movies ranks the gross in each film's Wikipedia article**, over about 17,700
+  candidates. Box Office Mojo's robots.txt bars automated use, so it was not used here.
+  (The US side, built earlier, does come from it.)
+- **World movies starts in 1988**, when worldwide figures become the norm for big films: 13
+  of the US top 20 had one in 1986, 17 in 1988, 19 in 1989.
+- **"Not in English" is the first language an article lists.** A film missing from the US
+  list counts as "barely seen in the US" only if it was made elsewhere.
+- **World TV is Netflix only.** No comparable worldwide ratings were found, before or since.
+- **The US movie list has holes**: Prisoner of Azkaban, The Polar Express, Paranormal
+  Activity, Knight and Day and Taxi (2004) are missing, so films below them rank one too high.

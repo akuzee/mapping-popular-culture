@@ -104,7 +104,7 @@ async function wikidataGenres(ids) {
     for (let attempt = 0; attempt < 4 && !json; attempt++) {
       const res = await fetch('https://query.wikidata.org/sparql', {
         method: 'POST',
-        headers: { 'User-Agent': 'HitAtlas/0.3 (https://github.com/akuzee)', Accept: 'application/sparql-results+json', 'Content-Type': 'application/x-www-form-urlencoded' },
+        headers: { 'User-Agent': 'Mozilla/5.0 (compatible; chart-data-fetch)', Accept: 'application/sparql-results+json', 'Content-Type': 'application/x-www-form-urlencoded' },
         body: 'query=' + encodeURIComponent(q),
       }).catch(() => null);
       if (res?.ok) json = await res.json(); else await new Promise((r) => setTimeout(r, 3000 * 2 ** attempt));

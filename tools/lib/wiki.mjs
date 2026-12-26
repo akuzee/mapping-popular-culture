@@ -5,7 +5,7 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const CACHE = new URL('../cache/wiki/', import.meta.url).pathname;
-const UA = 'HitAtlas/0.3 (personal data-viz project; https://github.com/akuzee) node';
+const UA = 'Mozilla/5.0 (compatible; chart-data-fetch)';
 mkdirSync(CACHE, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -64,7 +64,7 @@ export function tables(html) {
         const rs = +(attrs.match(/rowspan="?(\d+)/) || [])[1] || 1;
         const cs = +(attrs.match(/colspan="?(\d+)/) || [])[1] || 1;
         const t = text(inner);
-        const link = (inner.match(/href="(?:\.\/|\/wiki\/)([^"#]+)"/) || [])[1] || null;
+        const link = (inner.match(/href="(?:\.\/|(?:(?:https?:)?\/\/en\.wikipedia\.org)?\/wiki\/)([^"#]+)"/) || [])[1] || null;
         for (let k = 0; k < cs; k++) {
           row[col] = t; lrow[col] = link;
           if (rs > 1) pending[col] = { text: t, link, left: rs - 1 };

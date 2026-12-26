@@ -1,0 +1,129 @@
+# name | family | what it is | Wikipedia article | other spellings in the sources
+# Families: general women home news tv men science clubs. "?" is unknown.
+Reader's Digest | general | general monthly | Reader's Digest
+Life | general | picture weekly, later a monthly | Life (magazine)
+Look | general | picture magazine | Look (American magazine)
+Saturday Evening Post | general | general weekly | The Saturday Evening Post
+Collier's | general | general weekly | Collier's
+American Magazine | general | general monthly | The American Magazine
+Coronet | general | general monthly | Coronet (magazine)
+Liberty | general | general weekly | Liberty (general interest magazine)
+See | general | picture magazine | See (magazine)
+Quick | news | pocket news weekly | Quick (magazine)
+Ebony | general | Black life monthly | Ebony (magazine)
+Holiday | home | travel monthly | Holiday (magazine)
+Guideposts | general | inspirational monthly | Guideposts
+Decision | general | Christian monthly | Decision (magazine)
+The New Yorker | general | general weekly | The New Yorker | New Yorker
+The Atlantic | general | ideas monthly | The Atlantic
+Vanity Fair | general | culture monthly | Vanity Fair (magazine)
+Ladies' Home Journal | women | women's monthly | Ladies' Home Journal
+McCall's | women | women's monthly | McCall's
+Woman's Home Companion | women | women's monthly | Woman's Home Companion
+Good Housekeeping | women | women's monthly | Good Housekeeping
+Woman's Day | women | supermarket women's magazine | Woman's Day
+Family Circle | women | supermarket women's magazine | Family Circle
+Everywoman's | women | supermarket women's magazine | 
+Redbook | women | women's monthly | Redbook
+Cosmopolitan | women | women's monthly, fiction until the 1960s | Cosmopolitan (magazine)
+Today's Woman | women | women's monthly |
+True Story | women | confession monthly | True Story (magazine)
+True Confessions | women | confession monthly | True Confessions (magazine)
+Modern Romances | women | confession monthly | Modern Romances
+Glamour | women | fashion monthly | Glamour (magazine)
+Seventeen | women | teen monthly | Seventeen (American magazine)
+YM | women | teen monthly | YM (magazine)
+'Teen | women | teen monthly | 'Teen | TEEN
+Mademoiselle | women | fashion monthly | Mademoiselle (magazine)
+First for Women | women | supermarket women's magazine | First for Women
+Woman's World | women | supermarket women's weekly | Woman's World
+Rosie | women | women's monthly, McCall's renamed | McCall's
+O, The Oprah Magazine | women | women's monthly | O, The Oprah Magazine | O THE OPRAH MAGAZINE
+Vogue | women | fashion monthly | Vogue (magazine)
+Elle | women | fashion monthly | Elle (magazine) | ELLE USA
+Essence | women | Black women's monthly | Essence (magazine)
+InStyle | women | fashion monthly | InStyle
+Shape | women | women's fitness monthly | Shape (magazine)
+Better Homes & Gardens | home | home monthly | Better Homes and Gardens (magazine) | BETTER HOMES AND GARDENS
+American Home | home | home monthly |
+Household | home | home monthly |
+House Beautiful | home | home monthly | House Beautiful
+Parents | home | parenting monthly | Parents (magazine) | PARENTS'
+Parenting | home | parenting monthly | Parenting (magazine) | PARENTING MAGAZINE
+American Baby | home | parenting monthly | American Baby (magazine)
+FamilyFun | home | parenting monthly | FamilyFun
+Workbasket | home | needlework monthly | The Workbasket
+Southern Living | home | Southern home monthly | Southern Living
+Country Living | home | home monthly | Country Living
+Midwest Living | home | Midwest home magazine | Midwest Living
+Martha Stewart Living | home | home monthly | Martha Stewart Living
+Real Simple | home | home monthly | Real Simple
+HGTV Magazine | home | home monthly | HGTV Magazine
+Magnolia Journal | home | home quarterly | Magnolia Journal
+Architectural Digest | home | design monthly | Architectural Digest
+Taste of Home | home | cooking magazine | Taste of Home
+Cooking Light | home | cooking monthly | Cooking Light
+Food Network Magazine | home | cooking monthly | Food Network Magazine
+Food & Wine | home | cooking monthly | Food & Wine
+Bon Appétit | home | cooking monthly | Bon Appétit
+Allrecipes | home | cooking magazine | Allrecipes | ALLRECIPES MAGAZINE
+Prevention | home | health monthly | Prevention (magazine) | PREVENTION MAGAZINE
+Remedy | home | free health magazine |  | REMEDY/REMEDY MD
+Travel + Leisure | home | travel monthly | Travel + Leisure
+Time | news | news weekly | Time (magazine) | TIME - THE WEEKLY NEWSMAGAZINE ; TIME-THE WEEKLY NEWS MAGAZINE ; TIME-THE WEEKLY NEWSMAGAZINE ; TIME—THE WEEKLY NEWSMAGAZINE
+Newsweek | news | news weekly | Newsweek
+U.S. News & World Report | news | news weekly | U.S. News & World Report | U.S. NEWS AND WORLD REPORT
+Town Journal | news | small-town news magazine, once Pathfinder | Pathfinder (magazine) | PATHFINDER
+Money | news | personal finance monthly | Money (magazine)
+Consumer Reports | news | product-test monthly | Consumer Reports
+TV Guide | tv | listings weekly | TV Guide | TV GUIDE MAGAZINE
+Cable Guide | tv | cable listings monthly |
+People | tv | celebrity weekly | People (magazine) | PEOPLE WEEKLY
+Us Weekly | tv | celebrity weekly | Us Weekly
+Photoplay | tv | film fan monthly | Photoplay
+Modern Screen | tv | film fan monthly | Modern Screen
+Motion Picture | tv | film fan monthly | Motion Picture Magazine
+Confidential | tv | scandal magazine | Confidential (magazine)
+National Enquirer | tv | supermarket tabloid | National Enquirer
+Star | tv | supermarket tabloid | Star (magazine) | THE STAR
+Playboy | men | men's monthly | Playboy
+Penthouse | men | men's monthly | Penthouse (magazine)
+True | men | men's adventure monthly | True (magazine)
+Argosy | men | men's adventure monthly | Argosy (magazine)
+Esquire | men | men's monthly | Esquire (magazine)
+GQ | men | men's monthly | GQ
+Maxim | men | men's monthly | Maxim (magazine)
+Men's Health | men | men's fitness monthly | Men's Health
+Sports Illustrated | men | sports weekly | Sports Illustrated
+ESPN The Magazine | men | sports magazine | ESPN The Magazine
+Golf Digest | men | golf monthly | Golf Digest
+Golf Magazine | men | golf monthly | Golf Magazine
+Field & Stream | men | hunting and fishing monthly | Field & Stream | FIELD AND STREAM
+Outdoor Life | men | hunting and fishing monthly | Outdoor Life
+American Rifleman | men | gun club monthly | American Rifleman
+National Geographic | science | geography and nature monthly | National Geographic | NATIONAL GEOGRAPHIC MAGAZINE
+Smithsonian | science | history and science monthly | Smithsonian (magazine) | SMITHSONIAN MAGAZINE
+Popular Science | science | science and how-to monthly | Popular Science
+Popular Mechanics | science | science and how-to monthly | Popular Mechanics
+Mechanix Illustrated | science | how-to monthly | Mechanix Illustrated
+Game Informer | science | video game monthly | Game Informer | GAME INFORMER MAGAZINE
+AARP The Magazine | clubs | retirees' membership magazine, once Modern Maturity | AARP: The Magazine | MODERN MATURITY ; AARP MODERN MATURITY ; AARP: THE MAGAZINE
+My Generation | clubs | retirees' membership magazine, merged into AARP The Magazine | |
+AARP Bulletin | clubs | retirees' membership newspaper |  | NRTA/AARP BULLETIN
+American Legion Magazine | clubs | veterans' membership magazine | The American Legion | AMERICAN LEGION ; THE AMERICAN LEGION MAGAZINE
+VFW Magazine | clubs | veterans' membership magazine | VFW magazine | FOREIGN SERVICE ; V.F.W. MAGAZINE
+Elks | clubs | lodge membership magazine | 
+Scouting | clubs | Boy Scout leaders' magazine | Scouting (magazine)
+Boys' Life | clubs | Boy Scout monthly | Scout Life
+NEA Today | clubs | teachers' union magazine |
+AAA World | clubs | motor club magazine, once Car & Travel |  | CAR & TRAVEL
+AAA Going Places | clubs | motor club magazine |
+AAA Living | clubs | motor club magazine |
+Home & Away | clubs | motor club magazine |
+Westways | clubs | motor club magazine | Westways | AAA WESTWAYS
+Via | clubs | motor club magazine, once Motorland |  | VIA MAGAZINE ; AAA VIA ; MOTORLAND
+Avenues | clubs | motor club magazine |
+Costco Connection | clubs | store membership magazine | Costco
+Texas Co-op Power | clubs | electric co-op magazine |
+Carolina Country | clubs | electric co-op magazine |
+American Mainstreet | ? | |

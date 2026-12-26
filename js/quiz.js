@@ -61,7 +61,10 @@
     const tier = (list, frac = 0.2) => {
       const n = Math.max(25, Math.round(list.length * frac));
       if (list.length <= n) return list;
-      return level === 'deeper' ? list.slice(n, n * 3) : list.slice(0, n);
+      if (level !== 'deeper') return list.slice(0, n);
+      // In a small category (28 TV Westerns) skip only the better-known half, or almost nothing is left.
+      const from = Math.min(n, Math.floor(list.length / 2));
+      return list.slice(from, from + n * 2);
     };
     const used = new Set(), miss = missed();
     const picker = (tag, tierList, all) => (filter = () => true) => {
@@ -146,7 +149,7 @@
         select('To', st.to, ds.map((d) => [d, dec(d)]), (v) => change({ to: +v, from: Math.min(+v, st.from) }))),
       h('div', { class: 'seg', role: 'group', 'aria-label': 'Difficulty' }, [['familiar', 'Familiar'], ['deeper', 'Deeper cuts']].map(([k, l]) =>
         h('button', { 'aria-pressed': String(st.level === k), onclick: () => change({ level: k }) }, l))),
-      select('Genre', st.fam ?? '', [['', 'All genres'], ...D.fams.map((f, i) => [i, f.label])], (v) => change({ fam: v === '' ? null : +v })));
+      select(D.famNoun === 'country' ? 'Country' : 'Genre', st.fam ?? '', [['', D.famNoun === 'country' ? 'All countries' : 'All genres'], ...D.fams.map((f, i) => [i, f.label])], (v) => change({ fam: v === '' ? null : +v })));
   }
 
   // Switching medium in the quiz switches the page behind it too, so the
@@ -183,7 +186,7 @@
 
   function card() {
     const D = HA.D, q = game.q;
-    if (!q) return h('div', { class: 'q-result' }, h('b', {}, 'Not enough here for a quiz.'), h('div', { class: 'note' }, 'Try a wider range of years, the other difficulty, or all genres.'));
+    if (!q) return h('div', { class: 'q-result' }, h('b', {}, 'Not enough here for a quiz.'), h('div', { class: 'note' }, 'Try a wider range of years, the other difficulty, or ' + (D.famNoun === 'country' ? 'all countries.' : 'all genres.')));
     const parts = [progress(),
       h('div', { class: 'q-prompt' }, q.kicker),
       h('div', { class: 'qz-q' + (q.prompt.length > 42 ? ' long' : '') }, q.prompt),
