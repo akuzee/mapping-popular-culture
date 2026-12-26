@@ -153,7 +153,7 @@
   // answers' links open in the right medium; the quiz reopens once it loads.
   let reopen = false;
   function mediaSwitch() {
-    const ids = HA.available || [HA.D.id];
+    const ids = HA.inRegion ? HA.inRegion() : [HA.D.id];
     if (ids.length < 2) return h('div', { class: 'qz-scope' }, HA.D.label);
     return h('div', { class: 'domains qz-media', role: 'group', 'aria-label': 'Medium' }, ids.map((id) => h('button', {
       'aria-pressed': String(id === HA.D.id),

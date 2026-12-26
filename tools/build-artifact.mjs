@@ -20,7 +20,8 @@ html = html.replace('<link rel="stylesheet" href="css/styles.css">', () => `<sty
 const scripts = [...html.matchAll(/<script src="([^"]+)"><\/script>\n?/g)];
 const js = scripts.map((m) => `// ── ${m[1]}\n${read(m[1])}`).join('\n');
 // One JSON block per medium that has been built; app.js offers only those.
-const data = ['music', 'movies', 'tv'].filter((d) => existsSync(here(`../data/${d}.json`)))
+const MEDIA = ['music', 'movies', 'tv', 'books', 'print'];
+const data = [...MEDIA, ...MEDIA.map((m) => 'world' + m)].filter((d) => existsSync(here(`../data/${d}.json`)))
   .map((d) => `<script type="application/json" id="${d}-data">${safe(read(`data/${d}.json`))}</script>\n`).join('');
 html = html.replace(scripts.map((m) => m[0]).join(''), () => `${data}<script>\n${js.replace(/<\/script/gi, '<\\/script')}</script>\n`);
 

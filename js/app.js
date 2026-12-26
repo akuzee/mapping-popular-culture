@@ -4,7 +4,14 @@
 // fetched from data/ in dev.
 (function () {
   const HA = globalThis.HA;
-  const ORDER = ['music', 'movies', 'tv'];
+  // A domain is one medium in one region. The US ones have plain ids ("music"),
+  // the worldwide ones are prefixed ("worldmusic"); both carry medium and region.
+  const MEDIA = ['music', 'movies', 'tv', 'books', 'print'];
+  const REGIONS = [['us', 'US'], ['world', 'World']];
+  const ORDER = [...MEDIA, ...MEDIA.map((m) => 'world' + m)];
+  const mediumOf = (id) => HA.domains[id].medium || id;
+  const regionOf = (id) => HA.domains[id].region || 'us';
+  const idFor = (medium, region) => available.find((id) => mediumOf(id) === medium && regionOf(id) === region);
   const built = new Map();
   const mounted = new Set();
   let available = [];
@@ -41,10 +48,20 @@
 
   function renderSwitcher() {
     const el = document.getElementById('domains');
-    el.hidden = available.length < 2;
-    el.replaceChildren(...available.map((id) => HA.h('button', {
+    const region = regionOf(HA.state.domain), medium = mediumOf(HA.state.domain);
+    const view = (id) => (HA.state.view === 'about' ? 'wall' : HA.state.view);
+    const rs = document.getElementById('regions');
+    rs.hidden = !available.some((id) => regionOf(id) === 'world');
+    // Switching region keeps the medium; where the other region has no such chart, it opens its first one.
+    rs.replaceChildren(...REGIONS.map(([r, label]) => {
+      const id = idFor(medium, r) || available.find((x) => regionOf(x) === r);
+      return HA.h('button', { 'aria-pressed': String(r === region), disabled: !id, onclick: () => { location.hash = `${id}-${view(id)}`; } }, label);
+    }));
+    const ids = available.filter((id) => regionOf(id) === region);
+    el.hidden = ids.length < 2;
+    el.replaceChildren(...ids.map((id) => HA.h('button', {
       'aria-pressed': String(id === HA.state.domain),
-      onclick: () => { location.hash = `${id}-${HA.state.view === 'about' ? 'wall' : HA.D.tabs.some(([v]) => v === HA.state.view) && HA.domains[id] ? HA.state.view : 'wall'}`; },
+      onclick: () => { location.hash = `${id}-${view(id)}`; },
     }, HA.domains[id].label)));
   }
   function renderTabs() {
@@ -88,6 +105,7 @@
   async function boot() {
     available = await findAvailable();
     HA.available = available;
+    HA.inRegion = () => available.filter((id) => regionOf(id) === regionOf(HA.state.domain));
     if (!available.length) throw new Error('no data found; run tools/build.mjs');
     document.getElementById('loading').remove();
     HA.initSearch();

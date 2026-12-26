@@ -3,18 +3,21 @@
 // "which came first"), a year answer the slider can reach, no "undefined" text,
 // and every question kind turning up somewhere.
 //   node tools/test-quiz.mjs [--show]   (--show prints a sample of each kind)
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const here = (p) => new URL(p, import.meta.url).pathname;
 globalThis.document = { addEventListener() {}, querySelectorAll: () => [] };
-for (const f of ['core', 'model', 'music', 'movies', 'tv', 'questions', 'quiz']) vm.runInThisContext(readFileSync(here(`../js/${f}.js`), 'utf8'), { filename: f + '.js' });
+const MEDIA = ['music', 'movies', 'tv', 'books', 'print'];
+const ids = [...MEDIA, ...MEDIA.map((m) => 'world' + m)].filter((id) => existsSync(here(`../data/${id}.json`)) && existsSync(here(`../js/${id}.js`)));
+const only = process.argv.find((a) => ids.includes(a)); // node tools/test-quiz.mjs books
+for (const f of ['core', 'model', 'questions', ...ids, 'quiz']) vm.runInThisContext(readFileSync(here(`../js/${f}.js`), 'utf8'), { filename: f + '.js' });
 const HA = globalThis.HA;
 const show = process.argv.includes('--show');
 
 let fail = 0;
 const bad = (msg) => { fail++; if (fail < 30) console.log('  ✗ ' + msg); };
-for (const id of ['music', 'movies', 'tv']) {
+for (const id of only ? [only] : ids) {
   const D = (HA.D = HA.domains[id].build(JSON.parse(readFileSync(here(`../data/${id}.json`), 'utf8'))));
   // The settings a person can pick: every single decade, some wider ranges, each genre.
   const decades = [...new Set(D.periods.map((p) => Math.floor(p / 10) * 10))];
@@ -38,7 +41,7 @@ for (const id of ['music', 'movies', 'tv']) {
         if (q.choices.filter((c) => c.ok).length !== 1) bad(`${id} ${q.kind}: ${q.choices.filter((c) => c.ok).length} right answers`);
         const labels = q.choices.map((c) => c.label.toLowerCase());
         if (new Set(labels).size !== labels.length) bad(`${id} ${q.kind}: repeated choice in ${labels.join(' | ')}`);
-      } else if (!Number.isInteger(q.year) || q.year < 1900 || q.year > 2030) bad(`${id} ${q.kind}: year ${q.year}`);
+      } else if (!Number.isInteger(q.year) || q.year < 1850 || q.year > 2030) bad(`${id} ${q.kind}: year ${q.year}`);
     }
   }
   const kinds = Object.keys(HA.questions[id](D).kinds);
