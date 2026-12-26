@@ -110,16 +110,16 @@
     HA.available = available;
     HA.inRegion = () => available.filter((id) => regionOf(id) === regionOf(HA.state.domain));
     if (!available.length) throw new Error('no data found; run tools/build.mjs');
-    document.getElementById('loading').remove();
     HA.initSearch();
     document.getElementById('drawer-close').addEventListener('click', HA.closeDrawer);
-    document.getElementById('quiz-open').addEventListener('click', () => HA.quiz.open());
+    document.getElementById('quiz-open').addEventListener('click', () => HA.D && HA.quiz.open());
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') HA.closeDrawer(); });
     // Canvas and SVG fills read colours once, so repaint when the theme flips.
     matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => HA.emit('theme'));
     new MutationObserver(() => HA.emit('theme')).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     addEventListener('hashchange', () => show().catch(fail));
     await show();
+    document.getElementById('loading').remove();
   }
   const fail = (err) => {
     const el = document.getElementById('loading') || document.getElementById('main');
